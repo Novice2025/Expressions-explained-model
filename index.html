@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phrase Fluent | Expressões Brasileiras</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Brazilian theme colors and utility classes */
+        :root {
+            --brazil-green: #009739;
+            --brazil-yellow: #FFDD00;
+            --brazil-blue: #002776;
+        }
+        
+        /* Apply custom colors using Tailwind conventions */
+        .text-brazil-green { color: var(--brazil-green); }
+        .border-brazil-green { border-color: var(--brazil-green); }
+        .bg-brazil-green-10 { background-color: rgba(0, 151, 57, 0.1); }
+        
+        .text-brazil-yellow { color: var(--brazil-yellow); }
+        .border-brazil-yellow { border-color: var(--brazil-yellow); }
+        .bg-brazil-yellow-10 { background-color: rgba(255, 221, 0, 0.1); }
+
+        .text-brazil-blue { color: var(--brazil-blue); }
+        .bg-brazil-blue { background-color: var(--brazil-blue); }
+        
+        /* Dark mode specific adjustments */
+        .dark .text-brazil-green { color: #10B981; } /* Adjusted green for dark mode contrast */
+        .dark .border-brazil-yellow { border-color: #FFDD00; }
+        .dark .text-brazil-yellow { color: #FFDD00; }
+        .dark .bg-brazil-green-10 { background-color: rgba(16, 185, 129, 0.15); }
+        .dark .text-brazil-blue { color: #4C7EF3; }
+
+        
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* --- Framer Motion Simulation (CSS Keyframes) --- */
+
+        /* AnimatePresence + Dashboard/Lesson entrance (Slide In) */
+        @keyframes fadeInSlide { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .animate-in-slide { animation: fadeInSlide 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+        
+        /* Revealed Content entrance (Subtle Slide/Fade) */
+        @keyframes fadeInSmall { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .animate-in-small { animation: fadeInSmall 0.4s ease-out forwards; }
+
+        /* Expression Final Reveal (Spring/Scale Effect) */
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-in-scale { animation: fadeInScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        /* Hover effect simulation for Dashboard cards */
+        .dashboard-card-hover { transition: all 0.3s ease-in-out; }
+        .dashboard-card-hover:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.05); 
+        }
+
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+
+    <!-- Root element for the application -->
+    <div id="app" class="min-h-screen">
+        <!-- Content will be injected here -->
+    </div>
+
+    <script>
+        // --- 1. Global Data (Lessons) ---
+        const lessons = [
+            { id: 1, title: "Expression 1", expression: "Spill the beans", scenarioEN: "Your friend has promised to tell you the secret later, but you're too curious now.", scenarioPT: "Seu amigo prometeu contar o segredo mais tarde, mas você está muito curioso agora.", explanation: "'Spill the beans' means to reveal a secret or information that was supposed to be kept private.", explanationPT: "'Spill the beans' significa revelar um segredo ou informação que deveria ter sido mantida em sigilo.", commonMistakes: "Using 'spill the soup' instead of 'spill the beans.'", focus: "beans", otherWays: "Tell me the secret; Divulge the information.", extraExplanation: "This phrase is often used informally when someone accidentally or prematurely reveals information.", extraSituation1: "Come on, spill the beans! Who did you go to the party with?", extraSituation2: "He almost spilled the beans about the surprise party.", brazilianEquivalent: "Contar o segredo / Falar a verdade.", brazilianExamples: ["Desembucha! Quem você convidou?", "Conta logo o segredo!"] },
+            { id: 2, title: "Expression 2", expression: "Bite the bullet", scenarioEN: "You have to do a difficult, unpleasant task that you've been postponing.", scenarioPT: "Você precisa fazer uma tarefa difícil e desagradável que tem adiado.", explanation: "'Bite the bullet' means to face a difficult or unpleasant situation with courage and fortitude, without complaining.", explanationPT: "'Bite the bullet' significa enfrentar uma situação difícil ou desagradável com coragem e determinação, sem reclamar.", commonMistakes: "Translating literally: 'morder a bala'.", focus: "bullet", otherWays: "Just face it; Get it over with.", extraExplanation: "It originates from the practice of giving soldiers a bullet to bite on during surgery without anesthesia.", extraSituation1: "I hate going to the dentist, but I guess I'll just have to bite the bullet.", extraSituation2: "The project deadline is tough, but we have to bite the bullet and finish it.", brazilianEquivalent: "Encarar a situação / Aguentar firme.", brazilianExamples: ["O jeito é encarar o problema e resolver.", "Vamos ter que aguentar firme para terminar o trabalho."] },
+            { id: 3, title: "Expression 3", expression: "Hit the nail on the head", scenarioEN: "Someone made an observation that is exactly correct or perfectly accurate.", scenarioPT: "Alguém fez uma observação exatamente correta ou perfeitamente precisa.", explanation: "To 'hit the nail on the head' means to describe exactly a situation or problem.", explanationPT: "Acertar em cheio. Significa descrever exatamente uma situação ou problema.", commonMistakes: "Missing the word 'the' before 'nail' and 'head'.", focus: "nail", otherWays: "That's exactly right; You got it spot on.", extraExplanation: "This idiom comes from carpentry, where striking the nail precisely on its head drives it home.", extraSituation1: "You just hit the nail on the head about why the team is struggling.", extraSituation2: "Her analysis of the book hit the nail on the head.", brazilianEquivalent: "Acertar na mosca / Matar a charada.", brazilianExamples: ["Você acertou na mosca sobre o que está errado.", "Finalmente matamos a charada do problema."] },
+            { id: 4, title: "Expression 4", expression: "Break a leg", scenarioEN: "Your friend is about to give a presentation, and you want to wish them good luck.", scenarioPT: "Seu amigo está prestes a fazer uma apresentação, e você quer desejar boa sorte.", explanation: "'Break a leg' is an idiom used to wish someone good luck, especially before a performance or presentation. It is used in an ironic way.", explanationPT: "'Break a leg' é uma expressão usada para desejar boa sorte a alguém, especialmente antes de uma apresentação ou performance. É usada de forma irônica.", commonMistakes: "Using it for everyday situations like a trip; it's best for performances.", focus: "leg", otherWays: "Good luck; All the best.", extraExplanation: "This phrase originated in the theater, where wishing 'good luck' was considered bad luck, so a negative phrase was used instead.", extraSituation1: "Go out there and break a leg! I know you'll do great.", extraSituation2: "Before the final game, the coach told his players, 'Break a leg!'", brazilianEquivalent: "Boa sorte / Arrebenta.", brazilianExamples: ["Boa sorte na prova!", "Arrebenta na apresentação, você é capaz."] },
+            { id: 5, title: "Expression 5", expression: "The last straw", scenarioEN: "Something bad has happened after a series of minor annoyances, and this final event causes you to lose your patience.", scenarioPT: "Algo ruim aconteceu após uma série de pequenos aborrecimentos, e este evento final faz você perder a paciência.", explanation: "'The last straw' is the final event in a series of unacceptable events that causes someone to lose patience or give up.", explanationPT: "'The last straw' é o evento final em uma série de eventos inaceitáveis que faz alguém perder a paciência ou desistir.", commonMistakes: "Omitting 'the last' or calling it 'the final straw'.", focus: "straw", otherWays: "The breaking point; That's enough.", extraExplanation: "Comes from the proverb 'The straw that broke the camel's back.'", extraSituation1: "When the boss forgot my name for the fifth time, it was the last straw.", extraSituation2: "His lateness was already annoying, but canceling the meeting was the last straw.", brazilianEquivalent: "A gota d'água.", brazilianExamples: ["Foi a gota d'água para eu pedir demissão.", "Atrasar o pagamento foi a gota d'água."] },
+            { id: 6, title: "Expression 6", expression: "Piece of cake", scenarioEN: "Someone asks you to complete a very easy task.", scenarioPT: "Alguém te pede para completar uma tarefa muito fácil.", explanation: "A 'piece of cake' means that a task or activity is very easy to do.", explanationPT: "'Piece of cake' significa que uma tarefa ou atividade é muito fácil de fazer.", commonMistakes: "Translating literally, which makes no sense in Portuguese.", focus: "cake", otherWays: "It's easy; Simple.", extraExplanation: "This phrase became common after World War II to describe something pleasant or simple.", extraSituation1: "Don't worry about the exam; it will be a piece of cake!", extraSituation2: "Building this shelf was a piece of cake with the instructions.", brazilianEquivalent: "Moleza / Mamão com açúcar.", brazilianExamples: ["A prova estava moleza.", "Fazer isso é mamão com açúcar para mim."] },
+            { id: 7, title: "Expression 7", expression: "Speak of the devil", scenarioEN: "You are talking about someone, and they unexpectedly appear.", scenarioPT: "Você está falando sobre alguém, e essa pessoa aparece inesperadamente.", explanation: "'Speak of the devil' is used when the person you have just been talking about arrives unexpectedly.", explanationPT: "'Speak of the devil' é usada quando a pessoa de quem você estava falando chega inesperadamente.", commonMistakes: "Forgetting the verb 'speak'.", focus: "devil", otherWays: "Look who it is; What a coincidence!", extraExplanation: "This idiom is a shortened version of the phrase 'Speak of the devil and he is sure to appear.'", extraSituation1: "We were just talking about John. Speak of the devil, here he comes now!", extraSituation2: "Oh, speak of the devil! Did you finish your report?", brazilianEquivalent: "Falando no diabo / Lobo em pele de cordeiro (not equivalent but commonly used when a person is bad).", brazilianExamples: ["Falando no diabo, olha quem está chegando!", "Parece que quando a gente fala, a pessoa aparece."] },
+            { id: 8, title: "Expression 8", expression: "Get out of hand", scenarioEN: "A situation is becoming chaotic and uncontrollable.", scenarioPT: "Uma situação está se tornando caótica e incontrolável.", explanation: "To 'get out of hand' means to lose control or become difficult to manage.", explanationPT: "'Get out of hand' significa perder o controle ou tornar-se difícil de gerenciar.", commonMistakes: "Using 'get out of the hand' (adding 'the').", focus: "hand", otherWays: "Lose control; Become unmanageable.", extraExplanation: "Often used to describe parties, meetings, or processes that go wrong.", extraSituation1: "The protest quickly got out of hand and the police had to intervene.", extraSituation2: "My budget has gotten out of hand this month with all the shopping.", brazilianEquivalent: "Perder o controle / Sair do controle.", brazilianExamples: ["A situação fugiu do controle na festa.", "O gasto saiu do controle este mês."] },
+            { id: 9, title: "Expression 9", expression: "Under the weather", scenarioEN: "You don't feel well, slightly sick, or unwell.", scenarioPT: "Você não se sente bem, está ligeiramente doente ou indisposto.", explanation: "To be 'under the weather' means to feel slightly ill or unwell.", explanationPT: "Sentir-se 'under the weather' significa sentir-se ligeiramente doente ou indisposto.", commonMistakes: "Thinking it means you are literally outside in bad weather.", focus: "weather", otherWays: "Feeling sick; Unwell.", extraExplanation: "The phrase likely originated from sailors who felt seasick when the weather was bad, and would be sent below deck.", extraSituation1: "I'm feeling a little under the weather today, so I think I'll stay home.", extraSituation2: "She's been under the weather since her trip last week.", brazilianEquivalent: "Meio gripado / Indisposto.", brazilianExamples: ["Estou meio indisposto hoje, acho que é gripe.", "Ela não veio, disse que estava se sentindo mal."] },
+            { id: 10, title: "Expression 10", expression: "Shall we go out tonight", scenarioEN: "You want to invite friends to go out tonight.", scenarioPT: "Você está convidando amigos para sair hoje à noite.", explanation: "'Shall we' is polite and inclusive — suggests a plan together.", explanationPT: "'Shall we' é educado e indica uma sugestão em conjunto.", commonMistakes: "Brazilians often say 'Do you want to go out?' which is fine but less inclusive.", focus: "shall", otherWays: "Do you want to go out?; Let's go out tonight!", extraExplanation: "Use for polite suggestions among peers. It is more common in British English but understood universally.", extraSituation1: "Shall we go out tonight? There's a new bar nearby.", extraSituation2: "Shall we go out for a drink after work?", brazilianEquivalent: "Vamos sair hoje à noite? / Que tal sair hoje?", brazilianExamples: ["Vamos sair hoje à noite? Tem um bar novo.", "Que tal sairmos hoje?"] }
+        ];
+
+        // --- 2. Global State Variables (Replacing React Hooks) ---
+        let isDarkMode = localStorage.getItem('theme') === 'dark' || (window.matchMedia('(prefers-color-scheme: dark)').matches && localStorage.getItem('theme') !== 'light');
+        let currentPath = window.location.hash.substring(1) || '/';
+        let currentLessonId = null; // Derived from currentPath
+        let answer = '';
+        let dropdown = '';
+        let isRevealed = false;
+
+        // --- 3. Utility Functions (Replacing Dark Mode Context) ---
+
+        function updateThemeClasses() {
+            const root = document.documentElement;
+            const body = document.body;
+            if (isDarkMode) {
+                root.classList.add('dark');
+                body.classList.remove('bg-gray-50');
+                body.classList.add('bg-gray-900');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                root.classList.remove('dark');
+                body.classList.remove('bg-gray-900');
+                body.classList.add('bg-gray-50');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            updateThemeClasses();
+            render(); 
+        }
+
+        // --- 4. Routing Logic (Replacing react-router-dom) ---
+
+        function handleRoute(path) {
+            currentPath = path;
+            const pathSegments = currentPath.split('/').filter(s => s.length > 0);
+            
+            let newLessonId = null;
+            if (pathSegments[0] === 'lesson' && pathSegments[1]) {
+                const id = parseInt(pathSegments[1], 10);
+                if (lessons.find(l => l.id === id)) {
+                    newLessonId = id;
+                }
+            }
+
+            // Reset state if we are moving to a different lesson or route
+            if (newLessonId !== currentLessonId) {
+                answer = '';
+                dropdown = '';
+                isRevealed = false;
+            }
+            
+            currentLessonId = newLessonId;
+            render();
+        }
+
+        // --- 5. Component Logic (Replacing Component Functions and Handlers) ---
+        
+        function handleAnswerInput(value) {
+            answer = value;
+            // Clear dropdown/reveal state only if the answer is completely cleared, or if a new answer starts
+            // The React version resets when ID changes, here we reset dropdown when value changes to simulate re-focus
+            if (value.trim() === '' || isRevealed) {
+                dropdown = '';
+                isRevealed = false;
+            }
+            // Rerender to update the dropdown's disabled state/placeholder
+            render(); 
+        }
+
+        function handleDropdown(value) {
+            dropdown = value;
+            // Setting isRevealed to true if ANY dropdown option is selected
+            isRevealed = (value !== '');
+            // Rerender to display the content
+            render(); 
+        }
+
+        function goToNext() {
+            const nextId = currentLessonId + 1;
+            const maxId = lessons[lessons.length - 1].id;
+            if (nextId <= maxId) {
+                window.location.hash = `/lesson/${nextId}`;
+            }
+        }
+
+        function goToPrev() {
+            const prevId = currentLessonId - 1;
+            if (prevId >= 1) {
+                window.location.hash = `/lesson/${prevId}`;
+            }
+        }
+        
+        function getDropdownContent(lesson) {
+            // This function returns the HTML content based on the current 'dropdown' state
+            const textSecondaryClass = isDarkMode ? 'text-gray-300' : 'text-gray-700';
+            
+            switch (dropdown) {
+                case 'answer':
+                    return `<p class="${textSecondaryClass}">
+                        **Resposta:** <span class="font-bold text-brazil-green dark:text-brazil-yellow">${lesson.expression}</span>
+                    </p>`;
+                case 'explanation':
+                    return `
+                        <p class="text-sm italic ${textSecondaryClass}">
+                            <span class="font-bold">EN:</span> ${lesson.explanation}
+                        </p>
+                        <p class="text-sm mt-1 border-t pt-1 border-gray-200 dark:border-gray-700 ${textSecondaryClass}">
+                            <span class="font-bold">PT:</span> ${lesson.explanationPT}
+                        </p>
+                    `;
+                case 'mistakes':
+                    return `<p class="${textSecondaryClass}">Evite: <span class="font-semibold text-red-600 dark:text-red-400">${lesson.commonMistakes}</span></p>`;
+                case 'other':
+                    return `<p class="${textSecondaryClass}">Outras Formas: <span class="font-semibold">${lesson.otherWays}</span></p>`;
+                case 'extra':
+                    return `<p class="${textSecondaryClass}">Detalhe Extra: <span class="font-semibold">${lesson.extraExplanation}</span></p>`;
+                case 'extra1':
+                    return `<p class="${textSecondaryClass}">Situação Extra 1: <span class="font-semibold">${lesson.extraSituation1}</span></p>`;
+                case 'extra2':
+                    return `<p class="${textSecondaryClass}">Situação Extra 2: <span class="font-semibold">${lesson.extraSituation2}</span></p>`;
+                case 'brazilian':
+                    return `
+                        <p class="${textSecondaryClass}">
+                            Equivalente Brasileiro: <span class="font-semibold text-brazil-blue dark:text-blue-300">${lesson.brazilianEquivalent}</span>
+                        </p>
+                        <p class="text-sm mt-1 ${textSecondaryClass}">
+                            Exemplos: <span class="italic">${lesson.brazilianExamples.join('; ')}</span>
+                        </p>
+                    `;
+                case 'expression':
+                    // Content for 'expression' is handled directly in LessonPage HTML (the large animated block)
+                    return `<p class="text-center font-extrabold text-2xl text-brazil-green dark:text-brazil-yellow">
+                        Você revelou a expressão! Veja a animação abaixo.
+                    </p>`;
+                default:
+                    return '';
+            }
+        }
+
+        // --- 6. Component HTML Generation (The "Views") ---
+
+        function Navbar() {
+            const logoColor = isDarkMode ? 'var(--brazil-yellow)' : 'var(--brazil-green)'; 
+            const linkColor = isDarkMode ? 'text-gray-300' : 'text-gray-600';
+            const linkHoverColor = 'hover:text-brazil-green dark:hover:text-brazil-yellow';
+
+            return `
+                <nav class="sticky top-0 z-50 shadow-lg dark:shadow-xl bg-white dark:bg-gray-800 transition-colors duration-300 font-sans">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex justify-between items-center h-16">
+                            <a href="#/" class="flex-shrink-0 flex items-center">
+                                <span class="text-2xl font-extrabold tracking-tight" style="color: ${logoColor};">
+                                    🇧🇷 Expressões
+                                </span>
+                            </a>
+                            <div class="flex items-center space-x-4">
+                                <a href="#/" class="${linkColor} ${linkHoverColor} transition duration-150 font-medium">
+                                    Dashboard
+                                </a>
+                                <!-- Dark Mode Toggle Button -->
+                                <button
+                                    id="darkModeToggle"
+                                    aria-label="Toggle Dark Mode"
+                                    onclick="toggleDarkMode()"
+                                    class="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition duration-300 focus:outline-none focus:ring-2 focus:ring-brazil-yellow"
+                                >
+                                    ${isDarkMode ? 
+                                        `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>` : 
+                                        `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`
+                                    }
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            `;
+        }
+
+        function Dashboard() {
+            const cardBgClass = isDarkMode ? 'bg-gray-800' : 'bg-white';
+            const textMainClass = isDarkMode ? 'text-gray-50' : 'text-gray-900';
+            const textSecondaryClass = isDarkMode ? 'text-gray-400' : 'text-gray-600';
+            const cardBorderClass = 'border-t-4 border-brazil-green dark:border-brazil-yellow';
+
+            const lessonCards = lessons.map(lesson => `
+                <a 
+                    href="#/lesson/${lesson.id}" 
+                    class="block rounded-xl overflow-hidden shadow-2xl ${cardBgClass} transition-all duration-300 cursor-pointer ${cardBorderClass} dashboard-card-hover"
+                >
+                    <div class="p-6 h-full flex flex-col justify-center items-center text-center">
+                        <span class="text-3xl font-black ${textMainClass}">
+                            ${lesson.title}
+                        </span>
+                        <p class="mt-2 text-sm ${textSecondaryClass}">
+                            Clique para iniciar
+                        </p>
+                    </div>
+                </a>
+            `).join('');
+
+            return `
+                <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 animate-in-slide">
+                    <h1 class="text-4xl font-extrabold ${textMainClass} mb-8 text-center">
+                        Seu Painel de Expressões
+                    </h1>
+                    <p class="text-lg ${textSecondaryClass} mb-10 text-center">
+                        Selecione uma expressão para iniciar o cenário e tentar adivinhar o significado!
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+                        ${lessonCards}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function LessonPage() {
+            const lesson = lessons.find(l => l.id === currentLessonId);
+            if (!lesson) return '';
+            
+            const maxId = lessons[lessons.length - 1].id;
+            
+            // Replicating colors based on DarkModeContext
+            const brazilGreen = isDarkMode ? '#10B981' : '#009739'; 
+            const brazilYellow = isDarkMode ? '#FFDD00' : '#EAB308';
+            const brazilBlue = '#002776';
+            const cardBgClass = isDarkMode ? 'bg-gray-800' : 'bg-white';
+            const textSecondaryClass = isDarkMode ? 'text-gray-300' : 'text-gray-700';
+            const textMainClass = isDarkMode ? 'text-gray-50' : 'text-gray-900';
+            const revealBgColor = isDarkMode ? 'var(--brazil-yellow-10)' : 'var(--brazil-green-10)';
+
+            // --- Dropdown Options HTML ---
+            const dropdownOptions = [
+                { value: 'expression', label: '✨ Revelar Expressão Final' },
+                { value: 'answer', label: '🔍 Mostrar Resposta Correta' },
+                { value: 'explanation', label: '💡 Mostrar Explicação (EN/PT)' },
+                { value: 'mistakes', label: '⚠️ Erros Comuns' },
+                { value: 'other', label: '💬 Outras Formas de Dizer' },
+                { value: 'extra', label: '➕ Detalhe Extra' },
+                { value: 'extra1', label: '📍 Situação Extra 1' },
+                { value: 'extra2', label: '📍 Situação Extra 2' },
+                { value: 'brazilian', label: '🇧🇷 Equivalente Brasileiro' }
+            ];
+
+            const optionsHtml = dropdownOptions.map(opt => 
+                `<option value="${opt.value}" ${dropdown === opt.value ? 'selected' : ''}>${opt.label}</option>`
+            ).join('');
+
+            // --- Revealed Content HTML ---
+            let contentRevealBlock = '';
+            let expressionRevealBlock = '';
+
+            // This simulates <AnimatePresence> and conditional rendering based on state
+            if (isRevealed && dropdown !== '') {
+                if (dropdown === 'expression') {
+                    expressionRevealBlock = `
+                        <div id="expression-reveal" class="mt-10 p-8 rounded-2xl border-4 text-center animate-in-scale"
+                            style="background-color: ${revealBgColor}; border-color: ${brazilGreen};">
+                            <h2 class="text-4xl sm:text-5xl font-extrabold drop-shadow-lg" style="color: ${brazilGreen};">
+                                ${lesson.expression.toUpperCase()}
+                            </h2>
+                            <p class="text-gray-700 dark:text-gray-300 mt-4 italic">
+                                Agora reescreva a expressão na caixa acima para fixar!
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    contentRevealBlock = `
+                        <div id="content-reveal" class="mt-8 p-6 rounded-xl bg-green-50 dark:bg-gray-700 border-2 shadow-inner animate-in-small"
+                            style="border-color: ${brazilGreen};">
+                            <div class="text-gray-800 dark:text-gray-200 space-y-3">
+                                ${getDropdownContent(lesson)}
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+
+            return `
+                <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-64px)] animate-in-slide">
+                    <div class="${cardBgClass} rounded-2xl shadow-2xl p-8 transition-colors duration-300">
+                        <div class="flex justify-between items-start mb-6 border-b pb-4 border-gray-200 dark:border-gray-700">
+                            <h1 class="text-3xl font-bold text-brazil-blue dark:text-brazil-yellow" style="color: ${isDarkMode ? brazilYellow : brazilBlue};">
+                                ${lesson.title}
+                            </h1>
+                            <button 
+                                onclick="window.location.hash = '/'" 
+                                class="text-sm text-gray-500 dark:text-gray-400 hover:text-red-500 transition duration-150 p-2 rounded-lg bg-gray-100 dark:bg-gray-700 font-medium"
+                            >
+                                ← Voltar ao Dashboard
+                            </button>
+                        </div>
+
+                        <!-- Scenario Section -->
+                        <section class="mb-8 p-6 rounded-xl bg-gray-100 dark:bg-gray-700 shadow-inner">
+                            <h2 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-100">
+                                Cenário:
+                            </h2>
+                            <div class="space-y-3">
+                                <p class="text-lg font-medium ${textSecondaryClass} border-l-4 pl-3 border-brazil-green" style="border-color: ${brazilGreen};">
+                                    <span class="font-bold" style="color: ${brazilGreen};">EN:</span> ${lesson.scenarioEN}
+                                </p>
+                                <p class="text-lg font-medium ${textSecondaryClass} border-l-4 pl-3" style="border-color: ${brazilBlue};">
+                                    <span class="font-bold text-brazil-blue dark:text-blue-400">PT:</span> ${lesson.scenarioPT}
+                                </p>
+                            </div>
+                        </section>
+
+                        <!-- Input and Reveal Section -->
+                        <section class="text-center mb-8">
+                            <h2 class="text-2xl font-bold mb-4 ${textMainClass}">
+                                Qual expressão encaixa aqui?
+                            </h2>
+                            <input
+                                type="text"
+                                id="answerInput"
+                                placeholder="Digite sua resposta aqui..."
+                                value="${answer}"
+                                oninput="handleAnswerInput(this.value)"
+                                class="w-full max-w-lg p-3 text-lg text-gray-900 border-2 border-brazil-yellow bg-yellow-50 dark:bg-yellow-200 rounded-lg shadow-md focus:ring-4 focus:ring-yellow-400 focus:border-yellow-400 transition duration-300"
+                                style="border-color: ${brazilYellow};"
+                            />
+
+                            <!-- Reveal Dropdown -->
+                            <div class="mt-6 flex flex-col items-center">
+                                <select
+                                    id="revealDropdown"
+                                    onchange="handleDropdown(this.value)"
+                                    ${answer.trim() === '' ? 'disabled' : ''}
+                                    class="p-3 rounded-xl appearance-none cursor-pointer font-bold transition duration-300 shadow-xl w-full max-w-lg text-lg
+                                    ${answer.trim() === '' 
+                                      ? 'bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed' 
+                                      : 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-400'
+                                    }"
+                                >
+                                    <option value="" ${dropdown === '' ? 'selected' : ''} disabled>
+                                        ${answer.trim() === '' ? 'Digite a resposta para revelar...' : 'Selecione uma opção de revelação'}
+                                    </option>
+                                    ${optionsHtml}
+                                </select>
+                            </div>
+                        </section>
+                        
+                        <!-- Revealed Content -->
+                        <div id="revealed-content-container">
+                            ${contentRevealBlock}
+                            ${expressionRevealBlock}
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="mt-12 flex justify-between">
+                            <button 
+                                onclick="goToPrev()"
+                                ${lesson.id === 1 ? 'disabled' : ''}
+                                class="px-4 py-2 rounded-lg font-medium transition duration-300 shadow-md 
+                                    ${lesson.id === 1 
+                                        ? 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed' 
+                                        : 'bg-blue-600 text-white hover:bg-blue-800 dark:hover:bg-blue-700'}"
+                            >
+                                ← Anterior
+                            </button>
+                            
+                            <button 
+                                onclick="goToNext()"
+                                ${lesson.id === maxId ? 'disabled' : ''}
+                                class="px-4 py-2 rounded-lg font-medium transition duration-300 shadow-md 
+                                    ${lesson.id === maxId 
+                                        ? 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed' 
+                                        : 'bg-blue-600 text-white hover:bg-blue-800 dark:hover:bg-blue-700'}"
+                            >
+                                Próxima →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 7. Main Render Loop and Initialization ---
+        
+        function render() {
+            const app = document.getElementById('app');
+            let contentHtml = '';
+
+            // Route handler (Routes logic from React)
+            if (currentLessonId) {
+                contentHtml = LessonPage();
+            } else {
+                contentHtml = Dashboard();
+            }
+
+            app.innerHTML = `
+                ${Navbar()}
+                <main id="app-main-content">
+                    ${contentHtml}
+                </main>
+            `;
+        }
+        
+        // Initial setup on window load
+        window.onload = function() {
+            updateThemeClasses();
+            // Start listening to the hash
+            window.addEventListener('hashchange', () => handleRoute(window.location.hash.substring(1)));
+            
+            // Handle initial route (must check after listeners are set)
+            let initialHash = window.location.hash.substring(1);
+            if (initialHash === '') {
+                initialHash = '/';
+            }
+            handleRoute(initialHash);
+        };
+
+    </script>
+</body>
+</html>
